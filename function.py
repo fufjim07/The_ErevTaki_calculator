@@ -1,0 +1,81 @@
+def erev_taki(name1: str, name2: str) -> str:
+    n1 = str(name1).strip().lower()
+    n2 = str(name2).strip().lower()
+
+    if not n1 or not n2:
+        return "please enter two names"
+
+    if n1 == n2:
+        return "sorry, no self-erev-taki allowed"
+
+    pairs = {
+        frozenset({"maya", "gil"}): "they are doing kids!",
+        frozenset({"metuky", "gil"}): "they are doing magic",
+        frozenset({"maya", "metuky"}): "metuky needs to buy maya milka",
+        frozenset({"lustig", "gil"}): "they are doing serious business",
+        frozenset({"lustig", "maya"}): "they are plotting something misvious",
+        frozenset({"lustig", "metuky"}): "they are doing syeber",
+        frozenset({"shani", "gil"}): "they are doing coding",
+        frozenset({"shani", "maya"}): "they drink a beer",
+        frozenset({"shani", "metuky"}): "they are planning marriage",
+        frozenset({"shani", "lustig"}): "lustig helps shani with-baba is you!",
+        frozenset({"lior", "gil"}): "they are doing sport",
+        frozenset({"lior", "maya"}): "lior gets called liori!",
+        frozenset({"lior", "metuky"}): "lior,how did you know?",
+        frozenset({"lior", "lustig"}): "listig",
+        frozenset({"lior", "shani"}): "won ptakim!",
+        frozenset({"ariel", "gil"}): "werewolf from mars",
+        frozenset({"ariel", "maya"}): "calling alush",
+        frozenset({"ariel", "metuky"}): "eating sushi",
+        frozenset({"ariel", "lustig"}): "they are doing photography",
+        frozenset({"ariel", "shani"}): "they are doing pilates",
+        frozenset({"ariel", "lior"}): "they are doing pilates",
+        frozenset({"noga", "gil"}): "pets gerev",
+        frozenset({"noga", "maya"}): "watch a play together",
+        frozenset({"noga", "metuky"}): "metuky brings noga cucumbers",
+        frozenset({"noga", "lustig"}): "something high level",
+        frozenset({"noga", "shani"}): "technion stuff",
+        frozenset({"noga", "lior"}): "cooking someting sweet",
+        frozenset({"noga", "ariel"}): "reading",
+        frozenset({"shaked", "gil"}): "they are doing serious business",
+        frozenset({"shaked", "maya"}): "they are doing fun",
+        frozenset({"shaked", "metuky"}): "connecting nature",
+        frozenset({"shaked", "lustig"}): "they are doing swimming",
+        frozenset({"shaked", "shani"}): "troublemakers in technion",
+        frozenset({"shaked", "lior"}): "pets shulamit meow",
+        frozenset({"shaked", "ariel"}): "go to party!",
+        frozenset({"shaked", "noga"}): "looking for flowers or something",
+        frozenset({"tal", "gil"}): "they are doing sport at electricity company",
+        frozenset({"tal", "maya"}): "lesbian shitt",
+        frozenset({"tal", "metuky"}): "getting married",
+        frozenset({"tal", "lustig"}): "nightwalks",
+        frozenset({"tal", "shani"}): "integrate functions",
+        frozenset({"tal", "lior"}): "talks about life",
+        frozenset({"tal", "ariel"}): "reading books",
+        frozenset({"tal", "noga"}): "walking foxy in the park",
+        frozenset({"tal", "shaked"}): "they are doing serious business",
+        frozenset({"orian", "gil"}): "watching umineko",
+        frozenset({"orian", "maya"}): "watching umineko",
+        frozenset({"orian", "metuky"}): "watching umineko",
+        frozenset({"orian", "lustig"}): "git commit",
+        frozenset({"orian", "shani"}): "going to gym",
+        frozenset({"orian", "lior"}): "waiting for shani",
+        frozenset({"orian", "ariel"}): "watching umineko",
+        frozenset({"orian", "noga"}): "watching umineko",
+        frozenset({"orian", "shaked"}): "watching umineko",
+        frozenset({"orian", "tal"}): "plotting a revenge",
+        frozenset({"ayalon", "gil"}): "fun secret mission",
+        frozenset({"ayalon", "maya"}): "they are going troublemaking",
+        frozenset({"ayalon", "metuky"}): "they are doing hiking dudes",
+        frozenset({"ayalon", "lustig"}): "kissing",
+        frozenset({"ayalon", "shani"}): "shanialon",
+        frozenset({"ayalon", "lior"}): "planning something big",
+        frozenset({"ayalon", "ariel"}): "they are doing business",
+        frozenset({"ayalon", "noga"}): "talks about life",
+        frozenset({"ayalon", "shaked"}): "party all night",
+        frozenset({"ayalon", "tal"}): "they are doing fun",
+        frozenset({"ayalon", "orian"}): "they are doing party",
+    }
+
+    key = frozenset({n1, n2})
+    return pairs.get(key, "not an erev taki members")
