@@ -1,46 +1,64 @@
-def erev_taki(name1: str, name2: str) -> str:
-    n1 = str(name1).strip().lower()
-    n2 = str(name2).strip().lower()
 
-    if not n1 or not n2:
-        return "please enter two names"
 
-    if n1 == n2:
-        return "sorry, no self-erev-taki allowed"
 
-    pairs = {
+
+homos_members= {
+        frozenset({"sapir","hila"}): "lawful good",
+        frozenset({"sapir", "shay el"}): "chaotic good",
+        frozenset({"hila", "shay el"}): "",
+        frozenset({"yair", "sapir"}): "they are doing serious business",
+        frozenset({"yair", "hila"}): "they are plotting something misvious",
+        frozenset({"yair", "shay el"}): "double the truoble",
+        frozenset({"dana", "yair"}): "they are doing coding",
+        frozenset({"dana", "sapir"}): "they drink a beer",
+        frozenset({"dana", "hila"}): "planning marriage",
+        frozenset({"dana", "shay el"}): "lustig helps shani with-baba is you!",
+        frozenset({"ayal", "dana"}): "they are doing sport",
+        frozenset({"ayal", "hila"}): "lior gets called liori!",
+        frozenset({"ayal", "yair"}): "lior,how did you know?",
+        frozenset({"ayal", "sapir"}): "listig",
+        frozenset({"ayal", "shay el"}): "won ptakim!",
+        frozenset({"orian", "ayal"}): "werewolf from mars",
+        frozenset({"orian", "dana"}): "calling alush",
+        frozenset({"orian", "yair"}): "eating sushi",
+        frozenset({"orian", "hila"}): "psychology shit",
+        frozenset({"orian", "shay el"}): "they are doing pilates",
+        frozenset({"orian", "sapir"}): "they are doing pilates",
+    }
+
+erevtaki_members= {
         frozenset({"maya", "gil"}): "they are doing kids!",
         frozenset({"metuky", "gil"}): "they are doing magic",
         frozenset({"maya", "metuky"}): "metuky needs to buy maya milka",
-        frozenset({"lustig", "gil"}): "they are doing serious business",
-        frozenset({"lustig", "maya"}): "they are plotting something misvious",
-        frozenset({"lustig", "metuky"}): "they are doing syeber",
-        frozenset({"shani", "gil"}): "they are doing coding",
-        frozenset({"shani", "maya"}): "they drink a beer",
-        frozenset({"shani", "metuky"}): "they are planning marriage",
+        frozenset({"lustig", "gil"}): "binom of newton",
+        frozenset({"lustig", "maya"}): "sherdone mammy?",
+        frozenset({"lustig", "metuky"}): "green on black stuff",
+        frozenset({"shani", "gil"}): "canceling newton 3 law",
+        frozenset({"shani", "maya"}): "drink a beer",
+        frozenset({"shani", "metuky"}): "they are planniing hatunaki`s",
         frozenset({"shani", "lustig"}): "lustig helps shani with-baba is you!",
-        frozenset({"lior", "gil"}): "they are doing sport",
-        frozenset({"lior", "maya"}): "lior gets called liori!",
+        frozenset({"lior", "gil"}): "electricity company ants ants ants...",
+        frozenset({"lior", "maya"}): "liori!",
         frozenset({"lior", "metuky"}): "lior,how did you know?",
         frozenset({"lior", "lustig"}): "listig",
         frozenset({"lior", "shani"}): "won ptakim!",
         frozenset({"ariel", "gil"}): "werewolf from mars",
         frozenset({"ariel", "maya"}): "calling alush",
-        frozenset({"ariel", "metuky"}): "eating sushi",
+        frozenset({"ariel", "metuky"}): "eating sushi a lots of sushi",
         frozenset({"ariel", "lustig"}): "they are doing photography",
         frozenset({"ariel", "shani"}): "they are doing pilates",
-        frozenset({"ariel", "lior"}): "they are doing pilates",
-        frozenset({"noga", "gil"}): "pets gerev",
+        frozenset({"ariel", "lior"}): "they are doing cheramics",
+        frozenset({"noga", "gil"}): "pets gerev and bepin",
         frozenset({"noga", "maya"}): "watch a play together",
         frozenset({"noga", "metuky"}): "metuky brings noga cucumbers",
         frozenset({"noga", "lustig"}): "something high level",
         frozenset({"noga", "shani"}): "technion stuff",
-        frozenset({"noga", "lior"}): "cooking someting sweet",
-        frozenset({"noga", "ariel"}): "reading",
+        frozenset({"noga", "lior"}): "cooking someting sweet and gives it to orian",
+        frozenset({"noga", "ariel"}): "reading and tea",
         frozenset({"shaked", "gil"}): "they are doing serious business",
         frozenset({"shaked", "maya"}): "they are doing fun",
         frozenset({"shaked", "metuky"}): "connecting nature",
-        frozenset({"shaked", "lustig"}): "they are doing swimming",
+        frozenset({"shaked", "lustig"}): "beertymeety-party",
         frozenset({"shaked", "shani"}): "troublemakers in technion",
         frozenset({"shaked", "lior"}): "pets shulamit meow",
         frozenset({"shaked", "ariel"}): "go to party!",
@@ -54,9 +72,9 @@ def erev_taki(name1: str, name2: str) -> str:
         frozenset({"tal", "ariel"}): "reading books",
         frozenset({"tal", "noga"}): "walking foxy in the park",
         frozenset({"tal", "shaked"}): "they are doing serious business",
-        frozenset({"orian", "gil"}): "watching umineko",
-        frozenset({"orian", "maya"}): "watching umineko",
-        frozenset({"orian", "metuky"}): "watching umineko",
+        frozenset({"orian", "gil"}): "watching umineko without metuky",
+        frozenset({"orian", "maya"}): "watching umineko with liori",
+        frozenset({"orian", "metuky"}): "watching umineko with gil",
         frozenset({"orian", "lustig"}): "git commit",
         frozenset({"orian", "shani"}): "going to gym",
         frozenset({"orian", "lior"}): "waiting for shani",
@@ -74,8 +92,50 @@ def erev_taki(name1: str, name2: str) -> str:
         frozenset({"ayalon", "noga"}): "talks about life",
         frozenset({"ayalon", "shaked"}): "party all night",
         frozenset({"ayalon", "tal"}): "they are doing fun",
-        frozenset({"ayalon", "orian"}): "they are doing party",
+        frozenset({"ayalon", "orian"}): "False positive",
     }
 
-    key = frozenset({n1, n2})
-    return pairs.get(key, "not an erev taki members")
+def _normalize(name: str) -> str:
+    return str(name).strip().lower()
+
+def erev_taki(name1: str, name2: str) -> str:
+    n1, n2 = _normalize(name1), _normalize(name2)
+    if not n1 or not n2:
+        return secret_ester_egg(n1, n2)
+        return "please enter two names"
+    if n1 == n2:
+        return secret_ester_egg(n1, n2)
+        return lustig_taki(n1, n2)
+    return erevtaki_members.get(frozenset({n1, n2}), "not an erev taki members")
+
+
+def secret_ester_egg(name1: str, name2: str) -> str:
+    if name1 == "nadav" or name2 == "nadav":
+        # Plane animation frames
+        plane_animation = [
+            "            ✈️",
+            "          ✈️",
+            "        ✈️",
+            "      ✈️",
+            "    ✈️",
+            "  ✈️",
+            "✈️",
+            "\n🥊 Oh no! You unlock fight Nadav the Pilot! 🥊",
+        ]
+        return "\n".join(plane_animation)
+    if name1 == "lustig" or name2 == "lustig":
+        # Toilet flush animation
+        toilet_animation = [
+            "🚽",
+            "🚽💨",
+            "🚽💨💨",
+            "🚽💨💨💨",
+            "💨💨💨",
+            "💨💨",
+            "💨",
+            "",
+            "\n🥊oh no! you got lustig`s procedure🥊",
+        ]
+        return "\n".join(toilet_animation)
+    return "sorry, no self-erev-taki allowed"
+
