@@ -56,8 +56,8 @@ erevtaki_members= {
         frozenset({"noga", "lior"}): "cooking someting sweet and gives it to orian",
         frozenset({"noga", "ariel"}): "reading and tea",
         frozenset({"shaked", "gil"}): "they are doing serious business",
-        frozenset({"shaked", "maya"}): "they are doing fun",
-        frozenset({"shaked", "metuky"}): "connecting nature",
+        frozenset({"shaked", "maya"}): "watching a play",
+        frozenset({"shaked", "metuky"}): "connecting to nature",
         frozenset({"shaked", "lustig"}): "beertymeety-party",
         frozenset({"shaked", "shani"}): "troublemakers in technion",
         frozenset({"shaked", "lior"}): "pets shulamit meow",
@@ -72,15 +72,15 @@ erevtaki_members= {
         frozenset({"tal", "ariel"}): "reading books",
         frozenset({"tal", "noga"}): "walking foxy in the park",
         frozenset({"tal", "shaked"}): "they are doing serious business",
-        frozenset({"orian", "gil"}): "watching umineko without metuky",
-        frozenset({"orian", "maya"}): "watching umineko with liori",
+        frozenset({"orian", "gil"}): "waiting for metuky to watch umineko",
+        frozenset({"orian", "maya"}): "infinite and integrals roast",
         frozenset({"orian", "metuky"}): "watching umineko with gil",
         frozenset({"orian", "lustig"}): "git commit",
         frozenset({"orian", "shani"}): "going to gym",
         frozenset({"orian", "lior"}): "waiting for shani",
         frozenset({"orian", "ariel"}): "watching umineko",
         frozenset({"orian", "noga"}): "watching umineko",
-        frozenset({"orian", "shaked"}): "watching umineko",
+        frozenset({"orian", "shaked"}): "salsa sauce",
         frozenset({"orian", "tal"}): "plotting a revenge",
         frozenset({"ayalon", "gil"}): "fun secret mission",
         frozenset({"ayalon", "maya"}): "they are going troublemaking",
@@ -99,18 +99,24 @@ def _normalize(name: str) -> str:
     return str(name).strip().lower()
 
 def erev_taki(name1: str, name2: str) -> str:
+    is_valid = False
     n1, n2 = _normalize(name1), _normalize(name2)
+    is_valid = True
     if not n1 or not n2:
-        return secret_ester_egg(n1, n2)
-        return "please enter two names"
+        return "please enter two names", is_valid
+        is_valid = False
+    if not isinstance(n1, str) or not isinstance(n2, str):
+        return "names must be strings", is_valid
+        is_valid = False
     if n1 == n2:
-        return secret_ester_egg(n1, n2)
-        return lustig_taki(n1, n2)
-    return erevtaki_members.get(frozenset({n1, n2}), "not an erev taki members")
+        return secret_ester_egg(n1, n2), is_valid
+
+    return erevtaki_members.get(frozenset({n1, n2}), "sorry not an erev taki membership!") , is_valid
 
 
 def secret_ester_egg(name1: str, name2: str) -> str:
     if name1 == "nadav" or name2 == "nadav":
+        is_valid = True
         # Plane animation frames
         plane_animation = [
             "            ✈️",
@@ -122,8 +128,9 @@ def secret_ester_egg(name1: str, name2: str) -> str:
             "✈️",
             "\n🥊 Oh no! You unlock fight Nadav the Pilot! 🥊",
         ]
-        return "\n".join(plane_animation)
+        return "\n".join(plane_animation) , is_valid
     if name1 == "lustig" or name2 == "lustig":
+        is_valid = True
         # Toilet flush animation
         toilet_animation = [
             "🚽",
@@ -136,6 +143,6 @@ def secret_ester_egg(name1: str, name2: str) -> str:
             "",
             "\n🥊oh no! you got lustig`s procedure🥊",
         ]
-        return "\n".join(toilet_animation)
-    return "sorry, no self-erev-taki allowed"
+        return "\n".join(toilet_animation) , is_valid
+    return "sorry, no self-erev-taki allowed" , is_valid
 

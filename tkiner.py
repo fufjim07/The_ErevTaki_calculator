@@ -51,7 +51,7 @@ def calculate():
     result_var.set(result)
 
     # Update styling based on result
-    if result.startswith("not"):
+    if result[1] is False:
         entry1.configure(style="Error.TEntry")
         entry2.configure(style="Error.TEntry")
     else:
